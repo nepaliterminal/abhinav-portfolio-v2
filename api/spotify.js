@@ -70,11 +70,12 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { access_token: accessToken } = await getAccessToken(
+    const tokenData = await getAccessToken(
       clientId,
       clientSecret,
       refreshToken
     );
+    const accessToken = tokenData.access_token;
 
     const nowPlayingRes = await fetch(NOW_PLAYING_ENDPOINT, {
       headers: { Authorization: `Bearer ${accessToken}` },
@@ -102,11 +103,16 @@ export default async function handler(req, res) {
       }
     }
 
-    res.setHeader("Cache-Control", "public, s-maxage=15, stale-while-revalidate=15");
+    res.setHeader("Cache-Control", "no-store");
     return res.status(200).json({
       configured: true,
       isPlaying: false,
       title: "",
+      debug: {
+        nowPlayingStatus: nowPlayingRes.status,
+        recentStatus: recentRes.status,
+        scope: tokenData.scope || "",
+      },
     });
   } catch (error) {
     console.error("Spotify API error:", error);
