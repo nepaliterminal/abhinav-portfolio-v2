@@ -163,14 +163,19 @@ const spotifyWidget = document.getElementById("spotify-widget");
 const spotifyLabel = document.getElementById("spotify-label");
 const spotifyTrackLink = document.getElementById("spotify-track-link");
 const spotifyArt = document.getElementById("spotify-art");
-const spotifyText = document.getElementById("spotify-text");
+const spotifyArtFallback = document.getElementById("spotify-art-fallback");
+const spotifyTitle = document.getElementById("spotify-title");
+const spotifyArtist = document.getElementById("spotify-artist");
 
 function setSpotifyEmpty(labelText, statusText) {
   spotifyWidget.classList.remove("is-playing");
   spotifyLabel.textContent = labelText;
-  spotifyText.textContent = statusText;
+  spotifyTitle.textContent = statusText;
+  spotifyArtist.textContent = "";
+  spotifyArtist.hidden = true;
   spotifyArt.hidden = true;
   spotifyArt.removeAttribute("src");
+  spotifyArtFallback.hidden = false;
   spotifyTrackLink.setAttribute("aria-disabled", "true");
   spotifyTrackLink.removeAttribute("href");
 }
@@ -187,28 +192,31 @@ async function loadSpotify() {
 
     const data = await res.json();
 
-    if (!data.configured) {
-      setSpotifyEmpty("spotify", "not playing");
-      return;
-    }
-
-    if (!data.title) {
+    if (!data.configured || !data.title) {
       setSpotifyEmpty("spotify", "not playing");
       return;
     }
 
     spotifyWidget.classList.toggle("is-playing", Boolean(data.isPlaying));
     spotifyLabel.textContent = data.isPlaying ? "now playing" : "last played";
-    spotifyText.textContent = data.artist
-      ? `${data.title} — ${data.artist}`
-      : data.title;
+    spotifyTitle.textContent = data.title;
+
+    if (data.artist) {
+      spotifyArtist.textContent = data.artist;
+      spotifyArtist.hidden = false;
+    } else {
+      spotifyArtist.textContent = "";
+      spotifyArtist.hidden = true;
+    }
 
     if (data.albumImageUrl) {
       spotifyArt.src = data.albumImageUrl;
       spotifyArt.alt = data.album ? `${data.album} cover` : "";
       spotifyArt.hidden = false;
+      spotifyArtFallback.hidden = true;
     } else {
       spotifyArt.hidden = true;
+      spotifyArtFallback.hidden = false;
     }
 
     if (data.songUrl) {
