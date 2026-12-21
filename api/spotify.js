@@ -81,15 +81,12 @@ export default async function handler(req, res) {
       headers: { Authorization: `Bearer ${accessToken}` },
     });
 
-    let nowPlayingError = "";
     if (nowPlayingRes.status === 200) {
       const song = await nowPlayingRes.json();
       if (song?.item && song.currently_playing_type === "track") {
         res.setHeader("Cache-Control", "public, s-maxage=30, stale-while-revalidate=15");
         return res.status(200).json(formatTrack(song.item, Boolean(song.is_playing)));
       }
-    } else if (nowPlayingRes.status >= 400) {
-      nowPlayingError = (await nowPlayingRes.text()).slice(0, 200);
     }
 
     // Fallback to the most recently played track when nothing is playing
@@ -97,7 +94,6 @@ export default async function handler(req, res) {
       headers: { Authorization: `Bearer ${accessToken}` },
     });
 
-    let recentError = "";
     if (recentRes.status === 200) {
       const recent = await recentRes.json();
       const lastTrack = recent?.items?.[0]?.track;
@@ -105,22 +101,13 @@ export default async function handler(req, res) {
         res.setHeader("Cache-Control", "public, s-maxage=30, stale-while-revalidate=15");
         return res.status(200).json(formatTrack(lastTrack, false));
       }
-    } else if (recentRes.status >= 400) {
-      recentError = (await recentRes.text()).slice(0, 200);
     }
 
-    res.setHeader("Cache-Control", "no-store");
+    res.setHeader("Cache-Control", "public, s-maxage=15, stale-while-revalidate=15");
     return res.status(200).json({
       configured: true,
       isPlaying: false,
       title: "",
-      debug: {
-        nowPlayingStatus: nowPlayingRes.status,
-        nowPlayingError,
-        recentStatus: recentRes.status,
-        recentError,
-        scope: tokenData.scope || "",
-      },
     });
   } catch (error) {
     console.error("Spotify API error:", error);
