@@ -157,3 +157,71 @@ document.addEventListener("keydown", (event) => {
 });
 
 renderProjects("all");
+
+// Spotify Now Playing (backed by /api/spotify serverless function on Vercel)
+const spotifyWidget = document.getElementById("spotify-widget");
+const spotifyLabel = document.getElementById("spotify-label");
+const spotifyTrackLink = document.getElementById("spotify-track-link");
+const spotifyArt = document.getElementById("spotify-art");
+const spotifyText = document.getElementById("spotify-text");
+
+function setSpotifyEmpty(labelText, statusText) {
+  spotifyWidget.classList.remove("is-playing");
+  spotifyLabel.textContent = labelText;
+  spotifyText.textContent = statusText;
+  spotifyArt.hidden = true;
+  spotifyArt.removeAttribute("src");
+  spotifyTrackLink.setAttribute("aria-disabled", "true");
+  spotifyTrackLink.removeAttribute("href");
+}
+
+async function loadSpotify() {
+  if (!spotifyWidget) return;
+
+  try {
+    const res = await fetch("/api/spotify");
+    if (!res.ok) {
+      setSpotifyEmpty("spotify", "not connected");
+      return;
+    }
+
+    const data = await res.json();
+
+    if (!data.configured) {
+      setSpotifyEmpty("spotify", "not playing");
+      return;
+    }
+
+    if (!data.title) {
+      setSpotifyEmpty("spotify", "not playing");
+      return;
+    }
+
+    spotifyWidget.classList.toggle("is-playing", Boolean(data.isPlaying));
+    spotifyLabel.textContent = data.isPlaying ? "now playing" : "last played";
+    spotifyText.textContent = data.artist
+      ? `${data.title} — ${data.artist}`
+      : data.title;
+
+    if (data.albumImageUrl) {
+      spotifyArt.src = data.albumImageUrl;
+      spotifyArt.alt = data.album ? `${data.album} cover` : "";
+      spotifyArt.hidden = false;
+    } else {
+      spotifyArt.hidden = true;
+    }
+
+    if (data.songUrl) {
+      spotifyTrackLink.href = data.songUrl;
+      spotifyTrackLink.setAttribute("aria-disabled", "false");
+    } else {
+      spotifyTrackLink.setAttribute("aria-disabled", "true");
+      spotifyTrackLink.removeAttribute("href");
+    }
+  } catch {
+    setSpotifyEmpty("spotify", "not connected");
+  }
+}
+
+loadSpotify();
+window.setInterval(loadSpotify, 30000);

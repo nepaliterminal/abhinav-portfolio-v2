@@ -201,6 +201,83 @@ code,
   background-color: var(--surface);
 }
 
+/* Spotify now playing strip — quiet monochrome, no neon glow */
+.spotify-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 28px;
+  padding: 6px 12px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  max-width: 100%;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.spotify-label {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.spotify-strip.is-playing .spotify-label::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--text);
+}
+
+.spotify-sep {
+  color: var(--text-dim);
+}
+
+.spotify-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--text-muted);
+  transition: color 180ms var(--ease);
+}
+
+.spotify-track[href]:not([aria-disabled="true"]):hover {
+  color: var(--text-strong);
+}
+
+.spotify-track[aria-disabled="true"] {
+  pointer-events: none;
+}
+
+.spotify-art {
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(0.95);
+  transition: filter 180ms var(--ease);
+  flex-shrink: 0;
+}
+
+.spotify-track:hover .spotify-art {
+  filter: grayscale(40%);
+}
+
+.spotify-art[hidden] {
+  display: none;
+}
+
+.spotify-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .divider {
   border: 0;
   border-top: 1px solid var(--border);
