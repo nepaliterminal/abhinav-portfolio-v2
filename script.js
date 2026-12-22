@@ -29,6 +29,48 @@ const PROJECTS = [
     codeUrl: "https://github.com/nepaliterminal/pocket-spin-player"
   },
   {
+    id: "scholar-os",
+    name: "Scholar OS",
+    category: "web",
+    year: "2026",
+    summary: "Local-first student dashboard with a connected Chrome extension for protected focus sessions.",
+    details:
+      "Scholar OS combines homework, tests, focus timers, streaks, seven-day focus analytics, and distraction blocking synced between the dashboard and a companion Chrome extension. It even supports local study note capture and flashcards.",
+    learned:
+      "Syncing state between a web dashboard and a browser extension, tracking focus metrics, and building local-first student tools.",
+    stack: "JavaScript · Chrome Extension · Local-first",
+    demoUrl: "",
+    codeUrl: "https://github.com/nepaliterminal/scholar-os"
+  },
+  {
+    id: "krynolux-shop",
+    name: "Krynolux Shop",
+    category: "web",
+    year: "2026",
+    summary: "Zero-dependency static storefront cataloging everything I build and sell.",
+    details:
+      "A printed-catalog-style storefront built with pure HTML and CSS — no frameworks, no bundler, and zero client-side JavaScript. Deployed on GitHub Pages and Vercel.",
+    learned:
+      "Designing editorial typography, clear pricing hierarchy, and fast static sites without reaching for heavy frameworks.",
+    stack: "HTML · CSS · GitHub Pages",
+    demoUrl: "https://krynolux-shop.vercel.app",
+    codeUrl: "https://github.com/nepaliterminal/krynolux-shop"
+  },
+  {
+    id: "local-shop-sites",
+    name: "Local Shop Sites",
+    category: "tools",
+    year: "2026",
+    summary: "Zero-dependency Node generator that turns JSON files into single-page demo sites for local shops.",
+    details:
+      "Give it one JSON file per neighborhood business and it outputs GitHub Pages-ready HTML with inline styles, opening hours, and automated validation tests — no installs or bundlers required.",
+    learned:
+      "Deterministic static site generation, Node.js scripting, input validation, and writing built-in Node tests.",
+    stack: "Node.js · JavaScript · HTML · CSS",
+    demoUrl: "",
+    codeUrl: "https://github.com/nepaliterminal/local-shop-sites"
+  },
+  {
     id: "retro-pocket",
     name: "Retro Pocket",
     category: "mobile",
@@ -41,10 +83,25 @@ const PROJECTS = [
     stack: "Java · Android",
     demoUrl: "",
     codeUrl: ""
+  },
+  {
+    id: "no-more-vibe-coding",
+    name: "No More Vibe Coding",
+    category: "tools",
+    year: "2025",
+    summary: "My first project written completely by hand without vibe coding.",
+    details:
+      "A throwback experiment where I challenged myself to build and style a page from scratch without AI help, just to lock in the fundamentals.",
+    learned:
+      "Writing CSS layout rules by hand, debugging my own code, and appreciating how fast fundamentals compound.",
+    stack: "HTML · CSS · Vercel",
+    demoUrl: "https://nomorevibecoding.vercel.app",
+    codeUrl: "https://github.com/nepaliterminal/nomorevibecoding"
   }
 ];
 
 const projectListEl = document.getElementById("project-list");
+const projectCountEl = document.getElementById("project-count");
 const filterButtons = document.querySelectorAll(".filter-btn");
 
 const modalEl = document.getElementById("project-modal");
@@ -64,6 +121,11 @@ function renderProjects(filter = "all") {
     filter === "all"
       ? PROJECTS
       : PROJECTS.filter((project) => project.category === filter);
+
+  if (projectCountEl) {
+    const label = filtered.length === 1 ? "project" : "projects";
+    projectCountEl.textContent = `${filtered.length} ${label}`;
+  }
 
   projectListEl.innerHTML = "";
 
@@ -157,6 +219,105 @@ document.addEventListener("keydown", (event) => {
 });
 
 renderProjects("all");
+
+// Active navigation link highlighting on scroll
+const navLinks = Array.from(document.querySelectorAll(".site-nav a[href^='#']"));
+const observedSections = navLinks
+  .map((link) => document.querySelector(link.getAttribute("href")))
+  .filter(Boolean);
+
+if ("IntersectionObserver" in window && observedSections.length > 0) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const id = `#${entry.target.id}`;
+        navLinks.forEach((link) => {
+          link.classList.toggle("is-active", link.getAttribute("href") === id);
+        });
+      });
+    },
+    { rootMargin: "-35% 0px -55% 0px" }
+  );
+
+  observedSections.forEach((section) => observer.observe(section));
+}
+
+// Live GitHub stats & latest pushed public repos (backed by /api/github)
+const statReposEl = document.getElementById("stat-repos");
+const statFollowersEl = document.getElementById("stat-followers");
+const repoGridEl = document.getElementById("repo-grid");
+
+function formatRelativeDate(isoString) {
+  if (!isoString) return "";
+  const diffMs = Date.now() - new Date(isoString).getTime();
+  const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+  if (days <= 0) return "today";
+  if (days === 1) return "1d ago";
+  if (days < 30) return `${days}d ago`;
+  const months = Math.floor(days / 30);
+  if (months < 12) return `${months}mo ago`;
+  return `${Math.floor(months / 12)}y ago`;
+}
+
+function escapeHtml(text) {
+  return String(text || "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+async function loadGitHub() {
+  if (!repoGridEl) return;
+
+  try {
+    const res = await fetch("/api/github");
+    if (!res.ok) throw new Error("GitHub endpoint failed");
+    const data = await res.json();
+
+    if (statReposEl && typeof data.publicRepos === "number") {
+      statReposEl.textContent = String(data.publicRepos);
+    }
+    if (statFollowersEl && typeof data.followers === "number") {
+      statFollowersEl.textContent = String(data.followers);
+    }
+
+    const repos = Array.isArray(data.latestRepos) ? data.latestRepos : [];
+    if (repos.length === 0) {
+      repoGridEl.innerHTML = `<p class="repo-loading mono">no public repos found.</p>`;
+      return;
+    }
+
+    repoGridEl.innerHTML = repos
+      .map(
+        (repo) => `
+        <a
+          href="${escapeHtml(repo.url)}"
+          class="repo-card"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <div>
+            <div class="repo-card-top">
+              <h3 class="repo-name">${escapeHtml(repo.name)}</h3>
+              <span class="repo-date">${escapeHtml(formatRelativeDate(repo.pushedAt))}</span>
+            </div>
+            <p class="repo-desc">${escapeHtml(repo.description)}</p>
+          </div>
+          <div class="repo-meta">
+            <span>${escapeHtml(repo.language || "code")}</span>
+            <span>↗</span>
+          </div>
+        </a>`
+      )
+      .join("");
+  } catch {
+    repoGridEl.innerHTML = `<p class="repo-loading mono">unable to load live repos right now.</p>`;
+  }
+}
+
+loadGitHub();
 
 // Spotify Now Playing (backed by /api/spotify serverless function on Vercel)
 const spotifyWidget = document.getElementById("spotify-widget");

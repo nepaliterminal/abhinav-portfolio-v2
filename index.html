@@ -6,7 +6,7 @@
   <title>Abhinav Subedi — Student Developer</title>
   <meta
     name="description"
-    content="Portfolio of Abhinav Subedi, a 12-year-old student developer building apps with Python, JavaScript, HTML, and CSS."
+    content="Portfolio of Abhinav Subedi, a 12-year-old student developer building apps with Python, JavaScript, TypeScript, Java, HTML, and CSS."
   />
   <link
     rel="icon"
@@ -33,6 +33,7 @@
 
       <nav class="site-nav" aria-label="Primary navigation">
         <a href="#projects" id="nav-projects">projects</a>
+        <a href="#activity" id="nav-activity">github</a>
         <a href="#about" id="nav-about">about</a>
         <a href="#log" id="nav-log">story</a>
         <a href="#links" id="nav-links">links</a>
@@ -47,13 +48,33 @@
         I vibe code and build apps.
       </h1>
       <p class="hero-copy">
-        I'm Abhinav, a 12-year-old building apps with Python, JavaScript, HTML, and CSS.
-        Started coding at 8, took a break, came back harder, and now I ship projects like Lernvane, Pocket Spin, and Retro Pocket.
+        I'm Abhinav, a 12-year-old building web apps, Chrome extensions, and Android tools
+        with Python, JavaScript, TypeScript, Java, HTML, and CSS. Started coding at 8,
+        took a break, came back harder, and now I ship projects nonstop.
       </p>
       <div class="hero-actions">
         <a href="#projects" class="btn btn-primary" id="hero-projects-btn">see projects</a>
         <a href="#links" class="btn btn-quiet" id="hero-links-btn">find me online</a>
       </div>
+
+      <dl class="facts-row" aria-label="Quick facts">
+        <div class="fact-item">
+          <dt>started</dt>
+          <dd>age 8</dd>
+        </div>
+        <div class="fact-item">
+          <dt>public repos</dt>
+          <dd id="stat-repos">—</dd>
+        </div>
+        <div class="fact-item">
+          <dt>followers</dt>
+          <dd id="stat-followers">—</dd>
+        </div>
+        <div class="fact-item">
+          <dt>main stack</dt>
+          <dd>py · js · ts · java</dd>
+        </div>
+      </dl>
     </section>
 
     <hr class="divider" />
@@ -61,13 +82,16 @@
     <section class="section" id="projects" aria-labelledby="projects-heading">
       <div class="section-head">
         <div>
-          <h2 id="projects-heading" class="section-title">Projects</h2>
-          <p class="section-sub">A few apps and games I've been building.</p>
+          <h2 id="projects-heading" class="section-title">Selected projects</h2>
+          <p class="section-sub">
+            <span id="project-count">7 projects</span> · click any row for details and links.
+          </p>
         </div>
 
         <div class="filter-bar" role="tablist" aria-label="Filter projects">
           <button class="filter-btn is-active" data-filter="all" id="filter-all" role="tab" aria-selected="true">all</button>
           <button class="filter-btn" data-filter="web" id="filter-web" role="tab" aria-selected="false">web</button>
+          <button class="filter-btn" data-filter="tools" id="filter-tools" role="tab" aria-selected="false">tools</button>
           <button class="filter-btn" data-filter="mobile" id="filter-mobile" role="tab" aria-selected="false">mobile</button>
         </div>
       </div>
@@ -79,38 +103,79 @@
 
     <hr class="divider" />
 
+    <section class="section" id="activity" aria-labelledby="activity-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="activity-heading" class="section-title">Latest on GitHub</h2>
+          <p class="section-sub">Live feed of my most recently pushed public repos.</p>
+        </div>
+        <a
+          href="https://github.com/nepaliterminal?tab=repositories"
+          class="section-link mono"
+          id="view-all-repos"
+          target="_blank"
+          rel="noopener noreferrer"
+        >all repos ↗</a>
+      </div>
+
+      <div class="repo-grid" id="repo-grid" aria-live="polite">
+        <p class="repo-loading mono">loading recent repos…</p>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
     <section class="section" id="about" aria-labelledby="about-heading">
+      <h2 id="about-heading" class="section-title">About</h2>
       <div class="about-grid">
         <div class="about-bio">
-          <h2 id="about-heading" class="section-title">About</h2>
           <p>
             I'm Abhinav Subedi, a 12-year-old developer who likes vibe coding and turning ideas into working apps quickly.
           </p>
           <p>
-            I first started coding at 8, took a class at 9, stepped away for a bit, and then jumped back in even more focused than before. Now I'm constantly building and experimenting with new apps.
+            I first started coding at 8, took a class at 9, stepped away for a bit, and then jumped back in even more focused than before. Now I'm constantly building — from study tools and Chrome extensions to Android apps and zero-dependency sites.
           </p>
         </div>
 
-        <div class="about-details">
-          <div class="detail-group">
-            <h3 class="detail-label">stack</h3>
-            <ul class="plain-list">
-              <li>Python</li>
-              <li>JavaScript &amp; TypeScript</li>
-              <li>HTML &amp; CSS</li>
-              <li>Java (Android)</li>
-            </ul>
+        <div class="now-grid" aria-label="What I am up to right now">
+          <div class="now-card">
+            <span class="detail-label">building</span>
+            <p>Study tools, pocket apps, and small experiments I actually use every day.</p>
           </div>
+          <div class="now-card">
+            <span class="detail-label">style</span>
+            <p>Fast prototyping, clean dark UIs, and learning by shipping instead of overthinking.</p>
+          </div>
+        </div>
+      </div>
 
-          <div class="detail-group">
-            <h3 class="detail-label">focus</h3>
-            <ul class="plain-list">
-              <li>Vibe coding</li>
-              <li>Shipping web apps</li>
-              <li>Android &amp; pocket apps</li>
-              <li>Learning by building</li>
-            </ul>
-          </div>
+      <div class="stack-grid" aria-label="Stack and tools">
+        <div class="detail-group">
+          <h3 class="detail-label">languages</h3>
+          <ul class="plain-list">
+            <li>Python</li>
+            <li>JavaScript &amp; TypeScript</li>
+            <li>HTML &amp; CSS</li>
+            <li>Java</li>
+          </ul>
+        </div>
+        <div class="detail-group">
+          <h3 class="detail-label">platforms</h3>
+          <ul class="plain-list">
+            <li>Vercel</li>
+            <li>GitHub Pages</li>
+            <li>Android (WebView &amp; native)</li>
+            <li>Chrome extensions</li>
+          </ul>
+        </div>
+        <div class="detail-group">
+          <h3 class="detail-label">focus</h3>
+          <ul class="plain-list">
+            <li>Vibe coding</li>
+            <li>Shipping real web apps</li>
+            <li>Zero-dependency tools</li>
+            <li>Learning by building</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -130,14 +195,14 @@
           <span class="timeline-date">age 12</span>
           <div class="timeline-body">
             <h3>Building lots of apps</h3>
-            <p>Vibe coding and shipping projects like Lernvane, Pocket Spin, and Retro Pocket.</p>
+            <p>Vibe coding and shipping projects like Lernvane, Pocket Spin, Scholar OS, Local Shop Sites, and Retro Pocket.</p>
           </div>
         </li>
         <li class="timeline-item">
           <span class="timeline-date">comeback</span>
           <div class="timeline-body">
             <h3>Started coding even more</h3>
-            <p>Came back to coding with more curiosity and started turning ideas into real apps.</p>
+            <p>Came back with more curiosity, started shipping real tools to the web, and even tried building projects without vibe coding.</p>
           </div>
         </li>
         <li class="timeline-item">
@@ -167,19 +232,19 @@
       <div class="contact-links">
         <a href="https://github.com/nepaliterminal" class="link-action" id="github-link" target="_blank" rel="noopener noreferrer">
           <span class="mono">github.com/nepaliterminal</span>
-          <span class="copy-status">open</span>
+          <span class="copy-status">open ↗</span>
         </a>
         <a href="https://x.com/abhinavsubedi1" class="link-action" id="x-link" target="_blank" rel="noopener noreferrer">
           <span class="mono">x.com/abhinavsubedi1</span>
-          <span class="copy-status">open</span>
+          <span class="copy-status">open ↗</span>
         </a>
         <a href="https://www.tiktok.com/@bobalover1267" class="link-action" id="tiktok-link" target="_blank" rel="noopener noreferrer">
           <span class="mono">tiktok.com/@bobalover1267</span>
-          <span class="copy-status">open</span>
+          <span class="copy-status">open ↗</span>
         </a>
         <a href="https://www.linkedin.com/in/abhinav-subedi" class="link-action" id="linkedin-link" target="_blank" rel="noopener noreferrer">
           <span class="mono">linkedin.com/in/abhinav-subedi</span>
-          <span class="copy-status">open</span>
+          <span class="copy-status">open ↗</span>
         </a>
       </div>
     </section>
