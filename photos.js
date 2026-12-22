@@ -9,7 +9,7 @@
 const PHOTOS = [
   {
     src: "photos/big-sur-coast.jpg",
-    title: "Cypress & Sea Rocks, Big Sur",
+    title: "Carmel Highlands Vista Point, Big Sur",
     category: "nature",
     date: "jul 25, 2026",
     camera: "Fujifilm X-T30 III"
