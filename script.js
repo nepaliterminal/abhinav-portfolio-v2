@@ -43,20 +43,6 @@ const PROJECTS = [
     codeUrl: "https://github.com/nepaliterminal/scholar-os"
   },
   {
-    id: "krynolux-shop",
-    name: "Krynolux Shop",
-    category: "web",
-    year: "2026",
-    summary: "Zero-dependency static storefront cataloging everything I build and sell.",
-    details:
-      "A printed-catalog-style storefront built with pure HTML and CSS — no frameworks, no bundler, and zero client-side JavaScript. Deployed on GitHub Pages and Vercel.",
-    learned:
-      "Designing editorial typography, clear pricing hierarchy, and fast static sites without reaching for heavy frameworks.",
-    stack: "HTML · CSS · GitHub Pages",
-    demoUrl: "https://krynolux-shop.vercel.app",
-    codeUrl: "https://github.com/nepaliterminal/krynolux-shop"
-  },
-  {
     id: "local-shop-sites",
     name: "Local Shop Sites",
     category: "tools",

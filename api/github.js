@@ -25,7 +25,7 @@ export default async function handler(req, res) {
     const repos = await reposRes.json();
 
     const latestRepos = (Array.isArray(repos) ? repos : [])
-      .filter((repo) => !repo.fork)
+      .filter((repo) => !repo.fork && repo.name.toLowerCase() !== "krynolux-shop")
       .slice(0, 4)
       .map((repo) => ({
         name: repo.name,
