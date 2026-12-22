@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photos — Abhinav Subedi</title>
+  <meta
+    name="description"
+    content="A quiet dark photo gallery by Abhinav Subedi."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23080808' stroke='%23333333' stroke-width='2'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='14' fill='%23dcdcdc' text-anchor='middle'%3Eas%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" id="brand-link">
+        <span class="brand-mark">as/</span>
+        <span class="brand-name">abhinav subedi</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html#projects" id="nav-projects">projects</a>
+        <a href="index.html#activity" id="nav-activity">github</a>
+        <a href="photos.html" class="is-active" id="nav-photos" aria-current="page">photos</a>
+        <a href="index.html#about" id="nav-about">about</a>
+        <a href="index.html#links" id="nav-links">links</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="photos-hero" aria-labelledby="photos-heading">
+      <p class="eyebrow">gallery · shot on phone &amp; retro pocket</p>
+      <h1 id="photos-heading" class="photos-title">Photos</h1>
+      <p class="hero-copy photos-copy">
+        Snapshots I take when I'm out and about — mostly calm scenes, shadows, and tests from Retro Pocket.
+      </p>
+
+      <div class="photos-toolbar">
+        <div class="filter-bar" role="tablist" aria-label="Filter photos">
+          <button class="filter-btn is-active" data-filter="all" id="photo-filter-all" role="tab" aria-selected="true">all</button>
+          <button class="filter-btn" data-filter="retro" id="photo-filter-retro" role="tab" aria-selected="false">retro</button>
+          <button class="filter-btn" data-filter="street" id="photo-filter-street" role="tab" aria-selected="false">street</button>
+          <button class="filter-btn" data-filter="misc" id="photo-filter-misc" role="tab" aria-selected="false">misc</button>
+        </div>
+        <span class="photo-count mono" id="photo-count">0 photos</span>
+      </div>
+    </section>
+
+    <section class="photos-section" aria-label="Photo gallery">
+      <div class="photo-grid" id="photo-grid">
+        <!-- Populated by photos.js -->
+      </div>
+
+      <div class="photo-empty" id="photo-empty" hidden>
+        <p class="photo-empty-title">No photos added yet.</p>
+        <p class="photo-empty-copy">
+          Drop your photos into the <code>photos/</code> folder and add them to the <code>PHOTOS</code> list in <code>photos.js</code> — they'll show up right here in full color with a lightbox viewer.
+        </p>
+        <a href="index.html" class="btn btn-quiet" id="empty-back-home">← back home</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note">Abhinav Subedi · Photos</p>
+      <a href="#top" class="back-top" id="back-to-top">back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Floating Spotify Mini Player -->
+  <aside class="spotify-dock" id="spotify-widget" aria-label="Spotify playback status" aria-live="polite">
+    <a
+      class="spotify-track"
+      id="spotify-track-link"
+      href="https://open.spotify.com"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-disabled="true"
+    >
+      <div class="spotify-art-wrap">
+        <img
+          class="spotify-art"
+          id="spotify-art"
+          src=""
+          alt=""
+          width="42"
+          height="42"
+          hidden
+        />
+        <span class="spotify-art-fallback" id="spotify-art-fallback" aria-hidden="true">♪</span>
+      </div>
+      <div class="spotify-meta">
+        <span class="spotify-label mono" id="spotify-label">spotify</span>
+        <span class="spotify-title" id="spotify-title">not playing</span>
+        <span class="spotify-artist" id="spotify-artist" hidden></span>
+      </div>
+    </a>
+  </aside>
+
+  <!-- Photo Lightbox Modal -->
+  <div class="lightbox-backdrop" id="photo-lightbox" hidden>
+    <div class="lightbox-panel" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+      <div class="lightbox-top">
+        <span class="modal-meta mono" id="lightbox-meta"></span>
+        <div class="lightbox-controls">
+          <button class="modal-close" id="lightbox-prev-btn" aria-label="Previous photo">← prev</button>
+          <button class="modal-close" id="lightbox-next-btn" aria-label="Next photo">next →</button>
+          <button class="modal-close" id="lightbox-close-btn" aria-label="Close photo viewer">close</button>
+        </div>
+      </div>
+      <div class="lightbox-stage">
+        <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+      </div>
+      <div class="lightbox-bottom">
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+        <p class="lightbox-camera mono" id="lightbox-camera"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="photos.js"></script>
+</body>
+</html>
