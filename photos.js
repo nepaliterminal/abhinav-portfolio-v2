@@ -6,7 +6,15 @@
 //   date: "dec 2026",
 //   camera: "Retro Pocket"
 // }
-const PHOTOS = [];
+const PHOTOS = [
+  {
+    src: "photos/DSCF0841.JPG",
+    title: "Bell tower courtyard",
+    category: "street",
+    date: "jul 2026",
+    camera: "Fujifilm X-T30 III"
+  }
+];
 
 const photoGridEl = document.getElementById("photo-grid");
 const photoEmptyEl = document.getElementById("photo-empty");
