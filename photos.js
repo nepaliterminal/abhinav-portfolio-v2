@@ -8,6 +8,13 @@
 // }
 const PHOTOS = [
   {
+    src: "photos/big-sur-coast.jpg",
+    title: "Cypress & Sea Rocks, Big Sur",
+    category: "nature",
+    date: "",
+    camera: "Fujifilm X-T30 III"
+  },
+  {
     src: "photos/DSCF0841.JPG",
     title: "Museum of Us, El Prado & California Tower",
     category: "street",
