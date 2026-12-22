@@ -15,6 +15,13 @@ const PHOTOS = [
     camera: "Fujifilm X-T30 III"
   },
   {
+    src: "photos/cabrillo-bridge-163.jpg",
+    title: "Route 163 from Cabrillo Bridge",
+    category: "street",
+    date: "",
+    camera: "Fujifilm X-T30 III"
+  },
+  {
     src: "photos/DSCF0841.JPG",
     title: "Museum of Us, El Prado & California Tower",
     category: "street",
