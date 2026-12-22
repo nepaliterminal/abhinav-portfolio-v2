@@ -9,7 +9,7 @@
 const PHOTOS = [
   {
     src: "photos/DSCF0841.JPG",
-    title: "Bell tower courtyard",
+    title: "Museum of Us, El Prado & California Tower",
     category: "street",
     date: "jul 2026",
     camera: "Fujifilm X-T30 III"
