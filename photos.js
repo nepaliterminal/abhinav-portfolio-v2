@@ -8,6 +8,13 @@
 // }
 const PHOTOS = [
   {
+    src: "photos/emerald-bay-lake-view.jpg",
+    title: "Emerald Bay Overlook, South Lake Tahoe",
+    category: "nature",
+    date: "",
+    camera: "Fujifilm X-T30 III"
+  },
+  {
     src: "photos/emerald-bay-tahoe.jpg",
     title: "Inspiration Point (Emerald Bay), South Lake Tahoe",
     category: "nature",
