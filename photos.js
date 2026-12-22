@@ -8,6 +8,13 @@
 // }
 const PHOTOS = [
   {
+    src: "photos/emerald-bay-tahoe.jpg",
+    title: "Inspiration Point (Emerald Bay), South Lake Tahoe",
+    category: "nature",
+    date: "",
+    camera: "Fujifilm X-T30 III"
+  },
+  {
     src: "photos/big-sur-coast.jpg",
     title: "Carmel Highlands Vista Point, Big Sur",
     category: "nature",
