@@ -8,7 +8,7 @@ const PHOTOS = [
   {
     src: "photos/sunset.jpg",
     title: "Evening sky",
-    category: "retro", // "retro" | "street" | "misc"
+    category: "nature", // "nature" | "retro" | "street" | "misc"
     date: "dec 2026",
     camera: "Retro Pocket"
   }
