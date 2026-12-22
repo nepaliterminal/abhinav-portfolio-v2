@@ -11,7 +11,7 @@ const PHOTOS = [
     src: "photos/big-sur-coast.jpg",
     title: "Cypress & Sea Rocks, Big Sur",
     category: "nature",
-    date: "",
+    date: "jul 25, 2026",
     camera: "Fujifilm X-T30 III"
   },
   {
