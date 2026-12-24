@@ -2,11 +2,46 @@
 // {
 //   src: "photos/sunset.jpg",
 //   title: "Evening sky",
-//   category: "nature", // "nature" | "retro" | "street" | "misc"
+//   category: "nature", // "nature" | "night" | "retro" | "street" | "misc"
 //   date: "dec 2026",
 //   camera: "Retro Pocket"
 // }
 const PHOTOS = [
+  {
+    src: "photos/bull-run-lit-tree.jpg",
+    title: "Lit Tree & Truck, Bull Run Festival of Lights",
+    category: "night",
+    date: "dec 22, 2026",
+    camera: "Fujifilm X-T30 III"
+  },
+  {
+    src: "photos/bull-run-entrance.jpg",
+    title: "Bull Run Festival of Lights Entrance",
+    category: "night",
+    date: "dec 22, 2026",
+    camera: "Fujifilm X-T30 III"
+  },
+  {
+    src: "photos/bull-run-light-tunnel.jpg",
+    title: "Light Tunnel, Bull Run Festival of Lights",
+    category: "night",
+    date: "dec 22, 2026",
+    camera: "Fujifilm X-T30 III"
+  },
+  {
+    src: "photos/bull-run-seasons-greetings.jpg",
+    title: "Season's Greetings Mill, Bull Run Festival of Lights",
+    category: "night",
+    date: "dec 22, 2026",
+    camera: "Fujifilm X-T30 III"
+  },
+  {
+    src: "photos/bull-run-santas-toy-co.jpg",
+    title: "Santa's Toy Co., Bull Run Festival of Lights",
+    category: "night",
+    date: "dec 22, 2026",
+    camera: "Fujifilm X-T30 III"
+  },
   {
     src: "photos/emerald-bay-lake-view.jpg",
     title: "Emerald Bay Overlook, South Lake Tahoe",
