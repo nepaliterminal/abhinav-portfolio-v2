@@ -198,10 +198,33 @@ modalEl.addEventListener("click", (event) => {
   }
 });
 
+function trapModalFocus(container, event) {
+  if (event.key !== "Tab") return;
+  const focusable = Array.from(
+    container.querySelectorAll(
+      'a[href]:not([hidden]), button:not([disabled]):not([hidden]), [tabindex]:not([tabindex="-1"])'
+    )
+  ).filter((el) => el.offsetParent !== null);
+  if (focusable.length === 0) return;
+
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
 document.addEventListener("keydown", (event) => {
+  if (modalEl.hidden) return;
   if (event.key === "Escape") {
     closeModal();
+    return;
   }
+  trapModalFocus(modalEl, event);
 });
 
 renderProjects("all");

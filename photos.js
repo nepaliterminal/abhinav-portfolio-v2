@@ -202,15 +202,39 @@ lightboxEl.addEventListener("click", (event) => {
   }
 });
 
+function trapLightboxFocus(container, event) {
+  if (event.key !== "Tab") return;
+  const focusable = Array.from(
+    container.querySelectorAll(
+      'a[href]:not([hidden]), button:not([disabled]):not([hidden]), [tabindex]:not([tabindex="-1"])'
+    )
+  ).filter((el) => el.offsetParent !== null);
+  if (focusable.length === 0) return;
+
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
 document.addEventListener("keydown", (event) => {
   if (lightboxEl.hidden) return;
-  if (event.key === "Escape") closeLightbox();
+  if (event.key === "Escape") {
+    closeLightbox();
+    return;
+  }
   if (event.key === "ArrowLeft" && currentList.length > 1) {
     showLightboxSlide(currentIndex - 1);
   }
   if (event.key === "ArrowRight" && currentList.length > 1) {
     showLightboxSlide(currentIndex + 1);
   }
+  trapLightboxFocus(lightboxEl, event);
 });
 
 renderPhotos("all");
