@@ -39,6 +39,11 @@
         <a href="index.html#about" id="nav-about">about</a>
         <a href="index.html#links" id="nav-links">links</a>
       </nav>
+
+      <div class="shell-triggers is-header">
+        <button type="button" class="shell-btn" data-open-cmdk id="header-cmdk-btn" aria-label="Open command palette (Command or Control K)">⌘K</button>
+        <button type="button" class="shell-btn" data-open-terminal id="header-term-btn" aria-label="Open interactive terminal">&gt;_</button>
+      </div>
     </div>
   </header>
 
@@ -81,7 +86,11 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p class="footer-note">Abhinav Subedi · Photos</p>
-      <a href="#top" class="back-top" id="back-to-top">back to top ↑</a>
+      <div class="footer-actions">
+        <button type="button" class="shell-btn" data-open-cmdk id="footer-cmdk-btn" aria-label="Open command palette">⌘K</button>
+        <button type="button" class="shell-btn" data-open-terminal id="footer-term-btn" aria-label="Open interactive terminal">&gt;_ terminal</button>
+        <a href="#top" class="back-top" id="back-to-top">back to top ↑</a>
+      </div>
     </div>
   </footer>
 
@@ -143,5 +152,6 @@
   </div>
 
   <script src="photos.js"></script>
+  <script src="shell.js"></script>
 </body>
 </html>
